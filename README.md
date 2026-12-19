@@ -1,6 +1,8 @@
+
+
 # 💬 Real-Time Chat Application
 
-A modern, full-stack real-time chat application built with React, Node.js, Express, MongoDB, and Socket.IO. Designed to deliver seamless messaging, online presence, media sharing, and a personalized chatting experience.
+A modern, full-stack real-time chat application built using **React, Node.js, Express, MongoDB, and Socket.IO**. Designed to deliver seamless messaging, online presence, media sharing, and a personalized chatting experience.
 
 <p align="center">
   <img src="https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" />
@@ -10,6 +12,26 @@ A modern, full-stack real-time chat application built with React, Node.js, Expre
   <img src="https://img.shields.io/badge/Socket.IO-010101?style=for-the-badge&logo=socketdotio&logoColor=white" />
 </p>
 
+<p align="center">
+  <a href="https://imessage-kny3.onrender.com/">
+    <img src="https://img.shields.io/badge/Live%20Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=white" />
+  </a>
+</p>
+
+---
+
+## 🌐 Live Demo
+
+<badge color="success">Live application</badge>
+
+**Live Application:** https://imessage-kny3.onrender.com/
+
+**Backend Health Check:** https://imessage-kny3.onrender.com/health
+
+**Hosting Platform:** Render
+
+**Architecture:** Full-Stack Monorepo
+
 ---
 
 ## ✨ Features
@@ -18,7 +40,7 @@ A modern, full-stack real-time chat application built with React, Node.js, Expre
 - Instant one-to-one messaging using Socket.IO.
 - Real-time message delivery and updates.
 - Online and offline user presence tracking.
-- Build and manage your own WebSocket server.
+- Custom WebSocket server implementation.
 
 ### 🔐 Authentication & Security
 - Secure user authentication with Clerk.
@@ -34,7 +56,7 @@ A modern, full-stack real-time chat application built with React, Node.js, Expre
 ### 🎨 Personalization
 - Light and Dark Mode.
 - 13 custom chat wallpapers.
-- 11 beautiful application themes.
+- 11 application themes.
 - Optional keyboard sound effects.
 
 ### ⚡ Backend & Infrastructure
@@ -51,10 +73,11 @@ A modern, full-stack real-time chat application built with React, Node.js, Expre
 
 | Category | Technologies |
 |---|---|
-| Frontend | React, Tailwind CSS, Hero UI |
+| Frontend | React 19, Vite 8 |
+| Styling | Tailwind CSS 4, HeroUI 3 |
 | State Management | Zustand |
-| Backend | Node.js, Express.js |
-| Database | MongoDB |
+| Backend | Node.js, Express 5 |
+| Database | MongoDB, Mongoose |
 | Real-Time Communication | Socket.IO |
 | Authentication | Clerk |
 | Media Management | ImageKit |
@@ -65,34 +88,43 @@ A modern, full-stack real-time chat application built with React, Node.js, Expre
 
 ## 🏗️ Project Architecture
 
+This project follows a **Monorepo Architecture**, where frontend and backend applications are maintained in a single GitHub repository with separate dependencies and configurations.
+
 ```text
-Real-Time-Chat-App/
+iMessage/
 │
 ├── backend/
-│   ├── controllers/
-│   ├── routes/
-│   ├── models/
-│   ├── middleware/
-│   ├── configs/
-│   ├── socket/
-│   ├── cron/
+│   ├── src/
+│   │   ├── controllers/
+│   │   ├── lib/
+│   │   ├── middleware/
+│   │   ├── models/
+│   │   ├── routes/
+│   │   └── webhooks/
+│   │
+│   ├── scripts/
 │   ├── .env.example
 │   └── package.json
 │
 ├── frontend/
 │   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   ├── store/
-│   │   ├── hooks/
-│   │   └── assets/
 │   ├── .env.example
 │   └── package.json
 │
+├── scripts/
+│   └── dev.js
+│
+├── package.json
 └── README.md
 ```
 
-*The directory structure above is illustrative. Adjust it to match your actual repository.*
+### Monorepo Highlights
+
+- Single GitHub repository.
+- Separate frontend and backend applications.
+- Independent dependencies and environment variables.
+- Root-level scripts to manage both applications.
+- Unified project build and deployment workflow.
 
 ---
 
@@ -103,7 +135,7 @@ Create the following environment files before starting the application.
 ### Backend — `backend/.env`
 
 ```env
-PORT=5000
+PORT=3000
 NODE_ENV=development
 
 MONGO_URI=your_mongodb_connection_string
@@ -135,7 +167,7 @@ Follow these steps to run the application locally.
 
 Make sure you have installed:
 
-- [Node.js 22+](https://nodejs.org/)
+- [Node.js](https://nodejs.org/)
 - [MongoDB Atlas](https://www.mongodb.com/atlas)
 - [Clerk](https://clerk.com/)
 - [ImageKit](https://imagekit.io/)
@@ -145,11 +177,11 @@ Make sure you have installed:
 ### 1. Clone the Repository
 
 ```bash
-git clone YOUR_REPOSITORY_URL
+git clone https://github.com/mohdmusab701/iMessage.git
 ```
 
 ```bash
-cd Real-Time-Chat-App
+cd iMessage
 ```
 
 ### 2. Install Dependencies
@@ -157,13 +189,13 @@ cd Real-Time-Chat-App
 Install backend dependencies:
 
 ```bash
-npm --prefix backend install
+npm install --prefix backend
 ```
 
 Install frontend dependencies:
 
 ```bash
-npm --prefix frontend install --legacy-peer-deps
+npm install --prefix frontend
 ```
 
 ### 3. Configure Environment Variables
@@ -188,106 +220,88 @@ Add your MongoDB, Clerk, and ImageKit credentials to the backend environment fil
 
 ### 4. Start the Application
 
-From the repository root:
+Run this command from the repository root:
 
 ```bash
 npm run dev
 ```
 
-This command assumes the root `package.json` already defines a development script that starts both applications.
-
-If it does not, start the frontend and backend using their respective development scripts in separate terminals.
+This starts both frontend and backend development servers simultaneously.
 
 ### 5. Open the Application
 
-Open the local frontend URL printed by Vite in your terminal, typically:
+**Frontend:**
 
 ```text
 http://localhost:5173
 ```
 
+**Backend:**
+
+```text
+http://localhost:3000
+```
+
+**Health Check:**
+
+```text
+http://localhost:3000/health
+```
+
+---
+
+## 📦 Available Scripts
+
+### Root Directory
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts frontend and backend together |
+| `npm run build` | Builds backend and frontend |
+| `npm start` | Starts backend server |
+
+### Backend
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts backend using Nodemon |
+| `npm run build` | Runs backend build script |
+| `npm start` | Starts backend server |
+| `npm run db:seed` | Runs user seed script |
+
+### Frontend
+
+| Command | Description |
+|---|---|
+| `npm run dev` | Starts Vite development server |
+| `npm run build` | Creates production frontend build |
+| `npm run preview` | Previews production build |
+
 ---
 
 ## 🌐 Deployment
 
-The application can be deployed using the following services:
+The application is deployed on **Render** using a monorepo-based project structure.
 
-| Component | Platform |
+| Component | Technology / Platform |
 |---|---|
-| Frontend | Render |
-| Backend | Render |
+| Application | Render |
+| Frontend | React + Vite |
+| Backend | Node.js + Express |
 | Database | MongoDB Atlas |
+| Authentication | Clerk |
+| Real-Time Communication | Socket.IO |
+| Media Storage | ImageKit |
+
+### Production Links
+
+- **Live Application:** https://imessage-kny3.onrender.com/
+- **Backend Health Check:** https://imessage-kny3.onrender.com/health
+
+The frontend and backend are served through the same deployed application URL in this setup.
 
 ### Deployment Checklist
 
-- Configure all backend environment variables.
-- Configure the frontend Clerk publishable key.
-- Set `FRONTEND_URL` to the deployed frontend origin.
-- Configure Clerk's allowed origins and webhook endpoint.
-- Configure ImageKit credentials securely.
-- Set production CORS and cookie policies as required.
-- Verify Socket.IO connections between frontend and backend.
-- Test authentication, messaging, and media uploads after deployment.
-
----
-
-## 🔔 Webhooks & Background Jobs
-
-This project also explores important backend concepts:
-
-- Clerk webhooks for authentication-related events.
-- Webhook signature verification.
-- Cron jobs for scheduled background tasks.
-- Express middleware for request processing.
-- Custom WebSocket server implementation.
-
----
-
-## 🎯 What You'll Learn
-
-By building this project, you'll gain practical experience with:
-
-- Full-stack application development.
-- Real-time communication using WebSockets.
-- Socket.IO server and client integration.
-- Authentication using Clerk.
-- MongoDB database operations.
-- State management using Zustand.
-- Image and video upload handling.
-- Webhook implementation.
-- Background jobs and cron scheduling.
-- Application deployment and environment configuration.
-
----
-
-## 🔮 Future Improvements
-
-Potential enhancements for future versions:
-
-- Group chats and group administration.
-- Message read receipts.
-- Typing indicators.
-- Message search and filtering.
-- Push notifications.
-- Message editing and deletion.
-- End-to-end encryption.
-- Voice and video calling.
-
----
-
-## 👨‍💻 Author
-
-**Mohd Musab**
-
-- GitHub: [@mohdmusab701](https://github.com/mohdmusab701)
-- Portfolio: [Visit Portfolio](https://my-portfolio-five-beta-70.vercel.app)
-
----
-
-<p align="center">
-  ⭐ If you find this project useful, consider giving it a star!
-</p>
-
-<p align="center">
-  Built with ❤️ using React, Node.js & Socket.IO
-</p>
+- Configure backend environment variables in Render.
+- Configure the Clerk publishable key for the frontend build.
+- Set `FRONTEND_URL` to the deployed application
